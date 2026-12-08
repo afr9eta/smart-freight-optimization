@@ -1,0 +1,13 @@
+PRAGMA foreign_keys=ON;
+DROP VIEW IF EXISTS shipment_assignments;
+DROP VIEW IF EXISTS carrier_kpis;
+DROP VIEW IF EXISTS route_kpis;
+DROP VIEW IF EXISTS scenario_kpis;
+DROP TABLE IF EXISTS assignments;
+DROP TABLE IF EXISTS trucks;
+DROP TABLE IF EXISTS shipments;
+DROP TABLE IF EXISTS routes;
+CREATE TABLE routes(route TEXT PRIMARY KEY, origin TEXT, destination TEXT, loaded_km INTEGER, cost_cents INTEGER, empty_km INTEGER);
+CREATE TABLE shipments(shipment_id TEXT PRIMARY KEY, route TEXT REFERENCES routes(route), dispatch_date TEXT, due_date TEXT, actual_delivery_date TEXT, carrier TEXT, load_cm INTEGER CHECK(load_cm>0));
+CREATE TABLE trucks(truck_id TEXT PRIMARY KEY, method TEXT, route TEXT REFERENCES routes(route), dispatch_date TEXT, due_date TEXT, carrier TEXT, load_cm INTEGER, capacity_cm INTEGER, CHECK(load_cm<=capacity_cm));
+CREATE TABLE assignments(method TEXT, truck_id TEXT REFERENCES trucks(truck_id), shipment_id TEXT REFERENCES shipments(shipment_id), PRIMARY KEY(method,shipment_id));

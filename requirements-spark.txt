@@ -1,0 +1,2 @@
+# Optional; the core local pipeline does not require external packages.
+pyspark>=3.5,<4

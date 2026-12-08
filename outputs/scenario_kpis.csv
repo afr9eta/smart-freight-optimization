@@ -1,0 +1,3 @@
+method,trucks,load_lm,utilization_pct,cost_eur,loaded_km,empty_km
+next_fit,255,2774.4,80.0,219840.0,70875,8475
+optimized,240,2774.4,85.0,207200.0,66800,8000

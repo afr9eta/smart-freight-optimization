@@ -1,0 +1,4 @@
+CREATE VIEW scenario_kpis AS SELECT t.method, COUNT(*) trucks, SUM(t.load_cm)/100.0 load_lm, ROUND(100.0*SUM(t.load_cm)/SUM(t.capacity_cm),2) utilization_pct, SUM(r.cost_cents)/100.0 cost_eur, SUM(r.loaded_km) loaded_km, SUM(r.empty_km) empty_km FROM trucks t JOIN routes r USING(route) GROUP BY t.method;
+CREATE VIEW route_kpis AS SELECT t.route,t.method,COUNT(*) trucks,ROUND(100.0*SUM(t.load_cm)/SUM(t.capacity_cm),2) utilization_pct,SUM(r.cost_cents)/100.0 cost_eur,SUM(r.empty_km) empty_km FROM trucks t JOIN routes r USING(route) GROUP BY t.route,t.method;
+CREATE VIEW carrier_kpis AS SELECT carrier,COUNT(*) shipments,ROUND(100.0*AVG(CASE WHEN actual_delivery_date<=due_date THEN 1.0 ELSE 0.0 END),2) on_time_pct, SUM(CASE WHEN actual_delivery_date>due_date THEN 1 ELSE 0 END) late_shipments FROM shipments GROUP BY carrier;
+CREATE VIEW shipment_assignments AS SELECT a.method,a.truck_id,s.* FROM assignments a JOIN shipments s USING(shipment_id);

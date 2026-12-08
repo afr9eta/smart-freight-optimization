@@ -1,0 +1,7 @@
+route,method,trucks,utilization_pct,cost_eur,empty_km
+R01,next_fit,84,80.95,88200.0,3780
+R01,optimized,80,85.0,84000.0,3600
+R02,next_fit,84,80.95,65520.0,2520
+R02,optimized,80,85.0,62400.0,2400
+R03,next_fit,87,78.16,66120.0,2175
+R03,optimized,80,85.0,60800.0,2000

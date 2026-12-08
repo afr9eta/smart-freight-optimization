@@ -1,0 +1,24 @@
+{
+  "accepted_shipments": 540,
+  "rejected_rows": 3,
+  "baseline": {
+    "trucks": 255,
+    "load_cm": 277440,
+    "utilization_pct": 80.0,
+    "cost_cents": 21984000,
+    "empty_km": 8475,
+    "loaded_km": 70875
+  },
+  "optimized": {
+    "trucks": 240,
+    "load_cm": 277440,
+    "utilization_pct": 85.0,
+    "cost_cents": 20720000,
+    "empty_km": 8000,
+    "loaded_km": 66800
+  },
+  "truck_savings": 15,
+  "cost_savings_cents": 1264000,
+  "empty_km_savings": 475,
+  "on_time_pct": 79.44
+}

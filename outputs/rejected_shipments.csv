@@ -1,0 +1,4 @@
+shipment_id,route,dispatch_date,due_date,actual_delivery_date,carrier,load_cm,reason
+S0001,R01,2026-10-05,2026-10-06,2026-10-06,C01,408,duplicate shipment
+BAD01,R01,2026-10-05,2026-10-06,2026-10-07,C01,1500,invalid load
+BAD02,UNKNOWN,2026-10-05,2026-10-06,2026-10-06,C01,408,unknown route
